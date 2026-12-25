@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生產管理｜智慧工廠監控系統</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">SF</span><div><h2>SMART FACTORY</h2><p>智慧工廠監控系統</p></div></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav><a class="nav-item " href="index.html"><span>▦</span>工廠總覽</a>
+<a class="nav-item " href="equipment.html"><span>⚙</span>設備管理</a>
+<a class="nav-item " href="environment.html"><span>♨</span>環境監控</a>
+<a class="nav-item active" href="production.html"><span>▤</span>生產管理</a>
+<a class="nav-item " href="alerts.html"><span>⚠</span>異常警報</a>
+<a class="nav-item " href="analytics.html"><span>▥</span>數據分析</a>
+<a class="nav-item " href="settings.html"><span>⚙</span>系統設定</a></nav>
+  <div class="sidebar-bottom">SMART FACTORY SYSTEM<br>前端模擬展示版本</div>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><h1>生產管理</h1><p>PRODUCTION MANAGEMENT｜追蹤每日產量與品質表現</p></div><div class="system-status"><span class="status-dot"></span>系統運作中　<span id="clock">--</span></div></header>
+
+<section class="stats-grid"><div class="stat-card"><p>今日生產量</p><h2 id="todayOutput">0</h2><small>件</small></div><div class="stat-card"><p>今日生產目標</p><h2 id="todayTarget">2500</h2><small>件</small></div><div class="stat-card"><p>良品數量</p><h2 id="goodCount" class="green">0</h2><small>件</small></div><div class="stat-card"><p>不良品數量</p><h2 id="badCount" class="red">0</h2><small>件</small></div></section>
+<section class="content-panel"><div class="panel-header"><h2>生產進度預估</h2><span>LIVE FORECAST</span></div><p class="muted" id="productionState">生產中，設備均正常運作</p><div class="grid-3"><div><div class="metric" id="productionPace">進度正常</div><p class="muted" id="productionExpected">目前應達 0 件</p></div><div><div class="metric" id="productionForecast">開始生產後顯示預估完成時間</div><p class="muted">設備維持正常時依剩餘工時推算</p></div><div><div class="metric" id="hourlyTarget">312.5 件／時</div><p class="muted">停機缺口自動分配至剩餘生產時段</p></div></div></section>
+<section class="grid-2"><div class="content-panel"><div class="panel-header"><h2>目標達成率</h2><span>PROGRESS</span></div><div class="metric" id="achievement">0%</div><div class="progress"><span id="achievementBar" style="width:0%"></span></div><p class="muted" id="remainingTarget">距離今日目標尚差 2500 件</p></div><div class="content-panel"><div class="panel-header"><h2>品質良率</h2><span>QUALITY RATE</span></div><div class="metric" id="qualityRate">100%</div><p class="muted">良品數 ÷ 總生產量</p></div></section>
+<section class="chart-card"><div class="panel-header"><h2>每小時生產趨勢</h2><span>08:00–17:00｜12:00–13:00 午休</span></div><canvas id="productionChart"></canvas></section>
+
+  <footer>智慧工廠設備監控模擬系統｜資料為瀏覽器端模擬，非真實設備數據</footer>
+</main>
+<script src="./js/common.js"></script>
+<script src="./js/production.js"></script>
+</body></html>

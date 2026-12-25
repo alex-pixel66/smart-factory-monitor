@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>異常警報｜智慧工廠監控系統</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">SF</span><div><h2>SMART FACTORY</h2><p>智慧工廠監控系統</p></div></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav><a class="nav-item " href="index.html"><span>▦</span>工廠總覽</a>
+<a class="nav-item " href="equipment.html"><span>⚙</span>設備管理</a>
+<a class="nav-item " href="environment.html"><span>♨</span>環境監控</a>
+<a class="nav-item " href="production.html"><span>▤</span>生產管理</a>
+<a class="nav-item active" href="alerts.html"><span>⚠</span>異常警報</a>
+<a class="nav-item " href="analytics.html"><span>▥</span>數據分析</a>
+<a class="nav-item " href="settings.html"><span>⚙</span>系統設定</a></nav>
+  <div class="sidebar-bottom">SMART FACTORY SYSTEM<br>前端模擬展示版本</div>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><h1>異常警報</h1><p>ALERT MANAGEMENT｜查看並處理設備與環境警報</p></div><div class="system-status"><span class="status-dot"></span>系統運作中　<span id="clock">--</span></div></header>
+
+<section class="stats-grid"><div class="stat-card"><p>警報總數</p><h2 id="alertTotal">0</h2></div><div class="stat-card"><p>待處理警報</p><h2 id="alertPending" class="red">0</h2></div><div class="stat-card"><p>已解除警報</p><h2 id="alertResolved" class="green">0</h2></div><div class="stat-card"><p>最高警報等級</p><h2 id="alertLevel">--</h2></div></section>
+<section class="content-panel"><div class="panel-header"><h2>警報紀錄</h2><span>ALARM LOG</span></div><div class="toolbar"><input id="alertSearch" type="search" placeholder="搜尋設備、來源或警報內容"><select id="alertFilter"><option value="all">全部狀態</option><option value="pending">待處理</option><option value="resolved">已解除</option></select><select id="alertLevelFilter"><option value="all">全部等級</option><option value="高">高</option><option value="中">中</option><option value="低">低</option></select><label class="time-filter">從 <input id="alertTimeFrom" type="time"></label><label class="time-filter">到 <input id="alertTimeTo" type="time"></label><button class="btn secondary" id="clearResolved">清除已解除紀錄</button></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>設備／來源</th><th>警報內容</th><th>建議處置</th><th>等級</th><th>狀態</th><th>操作</th></tr></thead><tbody id="alertTable"></tbody></table></div></section>
+
+  <footer>智慧工廠設備監控模擬系統｜資料為瀏覽器端模擬，非真實設備數據</footer>
+</main>
+<script src="./js/common.js"></script>
+<script src="./js/alerts.js"></script>
+</body></html>

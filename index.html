@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工廠總覽｜智慧工廠監控系統</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">SF</span><div><h2>SMART FACTORY</h2><p>智慧工廠監控系統</p></div></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav><a class="nav-item active" href="index.html"><span>▦</span>工廠總覽</a>
+<a class="nav-item " href="equipment.html"><span>⚙</span>設備管理</a>
+<a class="nav-item " href="environment.html"><span>♨</span>環境監控</a>
+<a class="nav-item " href="production.html"><span>▤</span>生產管理</a>
+<a class="nav-item " href="alerts.html"><span>⚠</span>異常警報</a>
+<a class="nav-item " href="analytics.html"><span>▥</span>數據分析</a>
+<a class="nav-item " href="settings.html"><span>⚙</span>系統設定</a></nav>
+  <div class="sidebar-bottom">SMART FACTORY SYSTEM<br>前端模擬展示版本</div>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><h1>工廠總覽</h1><p>FACTORY OVERVIEW｜即時掌握工廠設備與生產狀態</p></div><div class="system-status"><span class="status-dot"></span>系統運作中　<span id="clock">--</span></div></header>
+
+<section class="stats-grid">
+ <div class="stat-card"><p>設備總數</p><h2 id="totalMachines">6</h2><small>目前監控設備</small></div>
+ <div class="stat-card"><p>正常運作</p><h2 id="normalMachines" class="green">5</h2><small>設備狀態正常</small></div>
+ <div class="stat-card"><p>異常設備</p><h2 id="errorMachines" class="red">1</h2><small>需要檢查處理</small></div>
+ <div class="stat-card"><p>今日生產量</p><h2 id="productionCount">0</h2><small>件</small></div>
+</section>
+<section class="grid-2">
+ <div class="content-panel"><div class="panel-header"><h2>設備即時狀態</h2><span>LIVE STATUS</span></div><div class="table-wrap"><table><thead><tr><th>設備編號</th><th>設備名稱</th><th>狀態</th><th>溫度</th></tr></thead><tbody id="dashboardMachines"></tbody></table></div></div>
+ <div class="content-panel"><div class="panel-header"><h2>環境即時監控</h2><span>ENVIRONMENT</span></div><div class="grid-2"><div><p class="muted">廠區溫度</p><div class="metric" id="dashTemp">26.0°C</div></div><div><p class="muted">相對濕度</p><div class="metric" id="dashHumidity">55%</div></div></div><div class="notice" id="environmentNotice">環境數據正常，持續監控中。</div><p class="muted">資料每 3 秒自動更新</p></div>
+</section>
+<section class="content-panel"><div class="panel-header"><h2>近期系統事件</h2><span>RECENT EVENTS</span></div><div class="table-wrap"><table><thead><tr><th>時間</th><th>事件內容</th><th>類型</th><th>狀態</th></tr></thead><tbody id="recentEvents"></tbody></table></div></section>
+
+  <footer>智慧工廠設備監控模擬系統｜資料為瀏覽器端模擬，非真實設備數據</footer>
+</main>
+<script src="./js/common.js"></script>
+<script src="./js/dashboard.js"></script>
+</body></html>

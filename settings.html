@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系統設定｜智慧工廠監控系統</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">SF</span><div><h2>SMART FACTORY</h2><p>智慧工廠監控系統</p></div></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav><a class="nav-item " href="index.html"><span>▦</span>工廠總覽</a>
+<a class="nav-item " href="equipment.html"><span>⚙</span>設備管理</a>
+<a class="nav-item " href="environment.html"><span>♨</span>環境監控</a>
+<a class="nav-item " href="production.html"><span>▤</span>生產管理</a>
+<a class="nav-item " href="alerts.html"><span>⚠</span>異常警報</a>
+<a class="nav-item " href="analytics.html"><span>▥</span>數據分析</a>
+<a class="nav-item active" href="settings.html"><span>⚙</span>系統設定</a></nav>
+  <div class="sidebar-bottom">SMART FACTORY SYSTEM<br>前端模擬展示版本</div>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><h1>系統設定</h1><p>SYSTEM SETTINGS｜調整模擬參數與警報門檻</p></div><div class="system-status"><span class="status-dot"></span>系統運作中　<span id="clock">--</span></div></header>
+
+<section class="grid-2"><div class="content-panel"><div class="panel-header"><h2>環境警戒設定</h2><span>THRESHOLDS</span></div>
+ <div class="field"><label for="settingTemp">溫度警戒值（°C）</label><input type="number" id="settingTemp" min="10" max="80"></div>
+ <div class="field"><label for="settingHumidity">濕度警戒值（%）</label><input type="number" id="settingHumidity" min="20" max="100"></div>
+ <div class="field"><label for="settingTarget">每日生產目標（件）</label><input type="number" id="settingTarget" min="1" max="100000" step="1"></div>
+ <div class="field"><label for="settingMaintenanceDays">設備保養週期（生產日）</label><input type="number" id="settingMaintenanceDays" min="1" max="365" step="1"></div>
+ <button class="btn" id="saveSettings">儲存設定</button> <span id="saveMessage" class="muted"></span>
+ </div><div class="content-panel"><div class="panel-header"><h2>模擬系統控制</h2><span>SIMULATION</span></div>
+ <div class="setting-row"><div><strong>自動更新模擬數據</strong><p class="muted">虛擬班次從 08:00 開始；每 15 秒前進 1 分鐘，12:00–13:00 午休</p></div><label class="switch"><input type="checkbox" id="simulationToggle"><span class="slider"></span></label></div>
+ <div class="simulation-controls">
+  <h3>手動模擬控制</h3>
+  <div class="field"><label for="virtualMinute">調整虛擬班次時間：<strong id="virtualTimePreview">08:00</strong></label><input type="range" id="virtualMinute" min="0" max="540" step="1"></div>
+  <button class="btn secondary" id="applyVirtualTime">套用時間並同步產量</button>
+  <div class="field"><label for="controlMachine">指定設備</label><select id="controlMachine"></select></div>
+  <div class="field"><label for="controlTemperature">設定設備溫度（°C）</label><input type="number" id="controlTemperature" min="0" max="100" step="0.1"></div>
+  <div class="toolbar"><button class="btn secondary" id="setMachineTemperature">套用溫度</button><button class="btn danger-btn" id="triggerMachineError">觸發設備異常</button></div>
+  <span id="simulationMessage" class="muted" aria-live="polite"></span>
+ </div>
+ <div class="setting-row"><div><strong>重設模擬資料</strong><p class="muted">將設備、警報與生產資料恢復初始狀態</p></div><button class="btn danger-btn" id="resetData">重設資料</button></div>
+ <div class="notice" style="margin-top:18px">提醒：本系統為前端模擬專題，設定儲存在目前瀏覽器的 LocalStorage。</div>
+ </div></section>
+
+  <footer>智慧工廠設備監控模擬系統｜資料為瀏覽器端模擬，非真實設備數據</footer>
+</main>
+<script src="./js/common.js"></script>
+<script src="./js/settings.js"></script>
+</body></html>

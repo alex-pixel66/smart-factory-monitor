@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>環境監控｜智慧工廠監控系統</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">SF</span><div><h2>SMART FACTORY</h2><p>智慧工廠監控系統</p></div></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav><a class="nav-item " href="index.html"><span>▦</span>工廠總覽</a>
+<a class="nav-item " href="equipment.html"><span>⚙</span>設備管理</a>
+<a class="nav-item active" href="environment.html"><span>♨</span>環境監控</a>
+<a class="nav-item " href="production.html"><span>▤</span>生產管理</a>
+<a class="nav-item " href="alerts.html"><span>⚠</span>異常警報</a>
+<a class="nav-item " href="analytics.html"><span>▥</span>數據分析</a>
+<a class="nav-item " href="settings.html"><span>⚙</span>系統設定</a></nav>
+  <div class="sidebar-bottom">SMART FACTORY SYSTEM<br>前端模擬展示版本</div>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><h1>環境監控</h1><p>ENVIRONMENT MONITORING｜廠區溫度與濕度即時監測</p></div><div class="system-status"><span class="status-dot"></span>系統運作中　<span id="clock">--</span></div></header>
+
+<section class="stats-grid"><div class="stat-card"><p>目前溫度</p><h2 id="currentTemp">--°C</h2><small>攝氏溫度</small></div><div class="stat-card"><p>目前濕度</p><h2 id="currentHumidity">--%</h2><small>相對濕度</small></div><div class="stat-card"><p>溫度警戒值</p><h2 id="tempLimit">35°C</h2><small>超過時產生警報</small></div><div class="stat-card"><p>濕度警戒值</p><h2 id="humidityLimit">75%</h2><small>超過時產生警報</small></div></section>
+<section class="content-panel"><div class="panel-header"><h2>環境狀態</h2><span id="envState">NORMAL</span></div><div class="notice" id="envNotice">環境狀態正常。</div><p class="muted">以下數據由程式自動模擬，並非實際感測器讀值。</p></section>
+<section class="grid-2"><div class="chart-card"><div class="panel-header"><h2>溫度變化</h2><span>°C</span></div><canvas id="temperatureChart"></canvas></div><div class="chart-card"><div class="panel-header"><h2>濕度變化</h2><span>%</span></div><canvas id="humidityChart"></canvas></div></section>
+
+  <footer>智慧工廠設備監控模擬系統｜資料為瀏覽器端模擬，非真實設備數據</footer>
+</main>
+<script src="./js/common.js"></script>
+<script src="./js/environment.js"></script>
+</body></html>

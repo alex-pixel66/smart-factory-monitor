@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>設備管理｜智慧工廠監控系統</title>
+<link rel="stylesheet" href="./css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">SF</span><div><h2>SMART FACTORY</h2><p>智慧工廠監控系統</p></div></div>
+  <div class="menu-title">MAIN MENU</div>
+  <nav><a class="nav-item " href="index.html"><span>▦</span>工廠總覽</a>
+<a class="nav-item active" href="equipment.html"><span>⚙</span>設備管理</a>
+<a class="nav-item " href="environment.html"><span>♨</span>環境監控</a>
+<a class="nav-item " href="production.html"><span>▤</span>生產管理</a>
+<a class="nav-item " href="alerts.html"><span>⚠</span>異常警報</a>
+<a class="nav-item " href="analytics.html"><span>▥</span>數據分析</a>
+<a class="nav-item " href="settings.html"><span>⚙</span>系統設定</a></nav>
+  <div class="sidebar-bottom">SMART FACTORY SYSTEM<br>前端模擬展示版本</div>
+</aside>
+<main class="main-content">
+  <header class="topbar"><div><h1>設備管理</h1><p>EQUIPMENT MANAGEMENT｜管理設備運作狀態與基本資訊</p></div><div class="system-status"><span class="status-dot"></span>系統運作中　<span id="clock">--</span></div></header>
+
+<section class="stats-grid">
+ <div class="stat-card"><p>設備總數</p><h2 id="eqTotal">6</h2></div><div class="stat-card"><p>運轉中</p><h2 id="eqRunning" class="green">0</h2></div><div class="stat-card"><p>已停止</p><h2 id="eqStopped">0</h2></div><div class="stat-card"><p>異常設備</p><h2 id="eqError" class="red">0</h2></div>
+</section>
+<section class="content-panel"><div class="panel-header"><h2>設備清單</h2><span>6 MACHINES</span></div>
+ <div class="toolbar"><input id="equipmentSearch" placeholder="搜尋設備編號或名稱..."><select id="equipmentFilter"><option value="all">全部狀態</option><option value="normal">正常</option><option value="stopped">停止</option><option value="error">異常</option></select></div>
+ <div class="machine-grid" id="machineGrid"></div>
+</section>
+
+  <footer>智慧工廠設備監控模擬系統｜資料為瀏覽器端模擬，非真實設備數據</footer>
+</main>
+<script src="./js/common.js"></script>
+<script src="./js/equipment.js"></script>
+</body></html>
