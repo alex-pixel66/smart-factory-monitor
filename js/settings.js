@@ -12,9 +12,9 @@ $("saveSettings").addEventListener("click",()=>{
  if(!Number.isFinite(t)||t<10||t>80||!Number.isFinite(h)||h<20||h>100||!Number.isInteger(target)||target<1||!Number.isInteger(maintenanceDays)||maintenanceDays<1||maintenanceDays>365){$("saveMessage").textContent="請輸入有效範圍的數值";$("saveMessage").className="red";return}
  const targetChanged=settings.target!==target;
  settings.tempLimit=t;settings.humidityLimit=h;settings.target=target;settings.maintenanceIntervalDays=maintenanceDays;settings.simulation=$("simulationToggle").checked;
- if(targetChanged){resetProductionShift();renderSimulationControls()}
+ if(targetChanged){syncProductionTarget(target);renderSimulationControls()}
  persist();refreshPage();
- $("saveMessage").textContent="設定已儲存！";$("saveMessage").className="green";
+ $("saveMessage").textContent=targetChanged?"設定已儲存，已生產數量保留，後續產量依新目標調整。":"設定已儲存！";$("saveMessage").className="green";
 });
 $("simulationToggle").addEventListener("change",e=>{settings.simulation=e.target.checked;persist()});
 $("virtualMinute").addEventListener("input",e=>{$("virtualTimePreview").textContent=formatVirtualMinute(e.target.value)});

@@ -45,24 +45,30 @@ function remainingProductionMinutes(minute){
  if(minute<300)return 240;
  return Math.max(0,540-minute);
 }
-if([3,4,5].includes(production.scheduleVersion)&&Array.isArray(production.history)&&production.history.length===9&&production.shiftTarget===settings.target){
+if([3,4,5].includes(production.scheduleVersion)&&Array.isArray(production.history)&&production.history.length===9){
+ const targetChanged=production.shiftTarget!==settings.target;
  production.history=production.history.map(value=>Math.max(0,Math.floor(Number(value)||0)));
  production.shiftMinute=Math.min(540,Math.max(0,Math.floor(Number(production.shiftMinute)||0)));
  production.runningMinutes=production.scheduleVersion===3
   ?Math.min(480,production.shiftMinute<=240?production.shiftMinute:production.shiftMinute<=300?240:production.shiftMinute-60)
   :Math.min(480,Math.max(0,Math.floor(Number(production.runningMinutes)||0)));
  const outputRemainder=Number(production.outputRemainder);
- production.outputRemainder=production.scheduleVersion===5&&Number.isFinite(outputRemainder)&&outputRemainder>=0&&outputRemainder<1?outputRemainder:0;
+ production.outputRemainder=!targetChanged&&production.scheduleVersion===5&&Number.isFinite(outputRemainder)&&outputRemainder>=0&&outputRemainder<1?outputRemainder:0;
  production.virtualDay=Math.max(1,Math.floor(Number(production.virtualDay)||1));
  production.total=Math.max(0,Math.floor(Number(production.total)||0));
  production.good=Math.max(0,Math.floor(Number(production.good)||0));
  production.bad=Math.max(0,Math.floor(Number(production.bad)||0));
+ production.shiftTarget=settings.target;
  production.scheduleVersion=5;
 }else{
  resetProductionShift();
 }
+function syncProductionTarget(target){
+ production.shiftTarget=target;
+ production.outputRemainder=0;
+}
 function simulateProduction(){
- if(production.shiftTarget!==settings.target)resetProductionShift();
+ if(production.shiftTarget!==settings.target)syncProductionTarget(settings.target);
  if(production.shiftMinute>=540)return;
  const minute=production.shiftMinute;
  let hourIndex,activeMinute=null;
